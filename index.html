@@ -1,0 +1,222 @@
+!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Web Design Bootcamp Registration</title>
+  <style>
+    /* Base */
+    :root{
+      --page-width: 820px;
+      --form-padding: 16px;
+      --label-width: 120px;
+      --input-width: 320px;
+      --border-color: #8b8b8b;
+      --font-family: "Times New Roman", Times, serif;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: var(--font-family);
+      background:#fff;
+      color:#111;
+    }
+
+    .container{
+      max-width: var(--page-width);
+      margin: 28px auto;
+      padding: 0 12px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom: 6px;
+    }
+    header h1{
+      font-size: 46px;
+      margin: 0 0 6px 0;
+      font-weight: 700;
+    }
+    header p{
+      margin:0;
+      font-size:16px;
+    }
+
+    form{
+      margin-top:18px;
+      border: 0;
+    }
+
+    fieldset{
+      border: 2px solid var(--border-color);
+      padding: 18px;
+      margin: 0 0 18px 0;
+      min-height: 240px;
+    }
+    legend{
+      padding: 0 8px;
+      font-weight:700;
+      color:#222;
+    }
+
+    .row{
+      display:flex;
+      align-items:flex-start;
+      margin: 10px 0;
+    }
+    label{
+      width: var(--label-width);
+      min-width: 100px;
+      padding-top: 6px;
+      font-size:15px;
+      line-height:1.2;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea{
+      width: var(--input-width);
+      padding:6px 8px;
+      border:1px solid #9a9a9a;
+      font-size:14px;
+      box-sizing:border-box;
+      background: #fff;
+    }
+    textarea{
+      height:100px;
+      resize:vertical;
+    }
+
+    .radios, .checkboxes{
+      margin-left: var(--label-width);
+      padding-top:2px;
+    }
+    .radios label, .checkboxes label{
+      display:block;
+      font-size:15px;
+      font-weight:400;
+      margin-bottom:6px;
+      cursor:pointer;
+    }
+    .small{
+      font-size:13px;
+      color:#333;
+    }
+
+    .buttons{
+      display:flex;
+      gap:10px;
+      margin-top:6px;
+    }
+    button{
+      padding:6px 12px;
+      border:1px solid #777;
+      background:#eee;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    /* Make the layout similar to page: left labels, right controls stacked */
+    @media (max-width:900px){
+      .container{ padding:12px; }
+      .row{ flex-direction:column; }
+      label{ width:auto; margin-bottom:6px; }
+      .radios, .checkboxes{ margin-left:0; }
+      input[type="text"], select, textarea{ width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Web Design Bootcamp Registration</h1>
+      <p>Welcome! Please fill in the form below to register for the Web Design Bootcamp. This event will introduce you to HTML, CSS, and basic web development concepts.</p>
+    </header>
+
+    <form action="#" method="post" novalidate>
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <div class="row">
+          <label for="fullname">Full Name:</label>
+          <input id="fullname" name="fullname" type="text" required />
+        </div>
+
+        <div class="row">
+          <label for="email">Email:</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+
+        <div class="row">
+          <label for="phone">Phone:</label>
+          <input id="phone" name="phone" type="tel" />
+        </div>
+
+        <div class="row">
+          <label for="city">City:</label>
+          <input id="city" name="city" type="text" />
+        </div>
+
+        <div class="row">
+          <label>Gender:</label>
+          <div class="radios" role="radiogroup" aria-label="Gender">
+            <label><input type="radio" name="gender" value="male" /> Male</label>
+            <label><input type="radio" name="gender" value="female" /> Female</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Workshop Details</legend>
+
+        <div class="row">
+          <label>Experience Level:</label>
+          <div class="radios" role="radiogroup" aria-label="Experience Level">
+            <label><input type="radio" name="level" value="beginner" /> Beginner</label>
+            <label><input type="radio" name="level" value="intermediate" /> Intermediate</label>
+            <label><input type="radio" name="level" value="advanced" /> Advanced</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Topics you are interested in:</label>
+          <div class="checkboxes">
+            <label><input type="checkbox" name="topics" value="html" /> HTML</label>
+            <label><input type="checkbox" name="topics" value="css" /> CSS</label>
+            <label><input type="checkbox" name="topics" value="js" /> JavaScript</label>
+            <label><input type="checkbox" name="topics" value="bootstrap" /> Bootstrap</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="hear">How did you hear about us?</label>
+          <select id="hear" name="hear">
+            <option>Friend</option>
+            <option>Social Media</option>
+            <option>Website</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="start">Preferred Start Date:</label>
+          <input id="start" name="start" type="date" />
+        </div>
+
+        <div class="row">
+          <label for="comments">Comments or Questions:</label>
+          <textarea id="comments" name="comments" placeholder="Enter any comments or questions..."></textarea>
+        </div>
+
+      </fieldset>
+
+      <div class="buttons">
+        <button type="submit">Register</button>
+        <button type="reset">Clear Form</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
